@@ -29,7 +29,8 @@ const FormBody: React.FC<{ closeForm: () => void }> = ({ closeForm }) => {
   });
 
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    sendToTelegram(data, formTemplate);
+    const honeypot = String(formMethods.getValues("website") ?? "");
+    sendToTelegram(data, formTemplate, honeypot);
     clearCart();
     closeForm();
   };
@@ -37,6 +38,14 @@ const FormBody: React.FC<{ closeForm: () => void }> = ({ closeForm }) => {
   return (
     <FormProvider {...formMethods}>
       <form onSubmit={formMethods.handleSubmit(onSubmit)}>
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...formMethods.register("website")}
+          className="honeypot-field"
+          aria-hidden="true"
+        />
         {formTemplate.map(({ title, fields }) => {
           return (
             <div key={"group " + title} className="form-body-wrap">

@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
+import dynamic from "next/dynamic";
+
 import useCartStore from "@/store/CartStore";
 import CartItem from "./CartItem";
 
 import "@/styles/Cart.scss";
-import { useState } from "react";
-import Form from "../Form/Form";
+
+const Form = dynamic(() => import("../Form/Form"), { ssr: false });
 
 const Cart = () => {
   const cart = useCartStore((state) => state.cart);

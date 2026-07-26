@@ -1,5 +1,3 @@
-"use client";
-
 import Cart from "@/components/Cart/Cart";
 import CartButton from "@/components/Cart/CartButton";
 import ExamplesGallery from "@/components/ExamplesGallery/ExamplesGallery";
