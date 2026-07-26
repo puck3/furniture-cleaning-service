@@ -9,7 +9,7 @@ FreshWave — одностраничный сайт (SPA в рамках App Rou
 
 ## Стек
 
-- **Next.js 16** (App Router, `output: "standalone"`, Turbopack по умолчанию для `dev` и `build`), **React 19.2**, **TypeScript 5** (`strict: true`, `target: ES2017`, `moduleResolution: bundler`).
+- **Next.js 16** (App Router, `output: "standalone"`, Turbopack по умолчанию для `dev` и `build`), **React 19.2**, **TypeScript 6** (`strict: true`, `target: ES2022`, `moduleResolution: bundler`). TS 7 не используем — Next.js 16.2.12 и `typescript-eslint` (в `eslint-config-next/typescript`) пока не поддерживают TS 7.
 - Менеджер пакетов — **npm** (есть `package-lock.json`). Другие не использовать.
 - Стили: **SCSS** (`sass`) + **Tailwindcss 3.4**. В `globals.scss` подключение через `@use "tailwindcss/{base,components,utilities}"` (SCSS-синтаксис), а не `@tailwind`-директивы — нужна связка `postcss-scss` (уже в devDeps). Tailwind-плагины и кастомные цвета (`background`, `foreground` через CSS-переменные) заданы в `tailwind.config.ts`. **Не обновляй `tailwindcss` через `@latest` без проверки** — v4 переехала на отдельный пакет `@tailwindcss/postcss` и ломает `postcss.config.mjs`; миграция на v4 — отдельная задача.
 - Состояние корзины: **zustand** с `persist` в `localStorage` (ключ `cart-storage`).
@@ -103,6 +103,19 @@ API непублично доступен, и его нельзя открыва
 - Сохраняй существующий стиль: двойные кавычки в строках, точки с запятой, default-экспорты,семантичные названия.
 - Любые новые публичные тексты в UI — на русском. Имена переменных/функций/файлов — на английском.
 - Не комментируй код, если не запрошено; объяснения и планы — в чате/коммит-сообщениях на русском, не в исходниках.
+
+## Известные баги / roadmap (опционально)
+
+- **Отправка формы в dev-режиме не работает** — нужен отдельный дебаг-сессия. Проверить: корректность honeypot-поля, клиентскую валидацию zod 4, вызов `sendToTelegram`, payload, ответ `/api/send-form`.
+
+### Возможные оптимизации bundle (отложенные)
+
+- **Локализация `react-phone-number-input`** — сейчас пакет содержит все страны. Можно ограничить только `ru`-локалью, если библиотека это поддерживает, либо заменить на лёгкий кастомный tel-input с `libphonenumber-js`.
+- **Ревизия `swiper`** — слайдер занимает значительную часть bundle. Варианты:
+  - оставить `swiper` (уже v14);
+  - заменить на CSS `scroll-snap` + `overflow-x: auto` (нативно, без JS, но теряются стрелки/пагинация из коробки);
+  - упростить до горизонтального скролла с кастомными точками.
+  Решение требует UX-валидации.
 
 ## Git/релизы
 
