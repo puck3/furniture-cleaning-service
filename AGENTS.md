@@ -9,7 +9,7 @@ FreshWave — одностраничный сайт (SPA в рамках App Rou
 
 ## Стек
 
-- **Next.js 15.1.6** (App Router, `output: "standalone"`), **React 19**, **TypeScript 5** (`strict: true`, `target: ES2017`, `moduleResolution: bundler`).
+- **Next.js 16** (App Router, `output: "standalone"`, Turbopack по умолчанию для `dev` и `build`), **React 19.2**, **TypeScript 5** (`strict: true`, `target: ES2017`, `moduleResolution: bundler`).
 - Менеджер пакетов — **npm** (есть `package-lock.json`). Другие не использовать.
 - Стили: **SCSS** (`sass`) + **Tailwindcss 3.4**. В `globals.scss` подключение через `@use "tailwindcss/{base,components,utilities}"` (SCSS-синтаксис), а не `@tailwind`-директивы — нужна связка `postcss-scss` (уже в devDeps). Tailwind-плагины и кастомные цвета (`background`, `foreground` через CSS-переменные) заданы в `tailwind.config.ts`. **Не обновляй `tailwindcss` через `@latest` без проверки** — v4 переехала на отдельный пакет `@tailwindcss/postcss` и ломает `postcss.config.mjs`; миграция на v4 — отдельная задача.
 - Состояние корзины: **zustand** с `persist` в `localStorage` (ключ `cart-storage`).
@@ -20,10 +20,10 @@ FreshWave — одностраничный сайт (SPA в рамках App Rou
 ## Команды
 
 - `npm run dev` — дев-сервер на `localhost:3000`.
-- `npm run build` — прод-сборка.
+- `npm run build` — прод-сборка (Turbopack по умолчанию).
 - `npm start` — запуск прод-сборки.
-- `npm run lint` — `next lint` (конфига `.eslintrc` нет, используется `eslint-config-next` по умолчанию).
-  -Отдельной команды typecheck **нет**. Перед коммитом проверяй типы вручную: `npx tsc --noEmit`.
+- `npm run lint` — `eslint .` (Flat Config, `eslint.config.mjs`). В Next 16 `next lint` удалён — используем ESLint CLI напрямую.
+- Отдельной команды typecheck **нет**. Перед коммитом проверяй типы вручную: `npx tsc --noEmit`.
 - Тестов и CI в репозитории нет.
 
 ## Архитектура
@@ -83,7 +83,9 @@ API непублично доступен, и его нельзя открыва
 
 - `next.config.ts`: кэш `_next/image` на год (`Cache-Control: public, max-age=31536000, immutable`) для локальных изображений; `minimumCacheTTL` 1 неделя; форматы AVIF/WebP.
 - `output: "standalone"` + `Dockerfile` (node:24-alpine, multi-stage). При правках Docker имей в виду: в prod-образ не копируется `node_modules` целиком — копируются `.next`, `package.json`, `public`.
-- `src/app/sitemap.ts` и `src/app/robots.ts` — metadata routes (App Router). В Next 15.1.6 default export должен быть **функцией**, возвращающей объект/массив (не самим объектом) — иначе build падает с `Default export is missing`. `robots.ts` закрывает `/api` через `Disallow`.
+- `next.config.ts` использует `export default` (не `module.exports`) — требование Next 16.
+- Turbopack по умолчанию для `dev` и `build`. Кастомного `webpack`-конфига нет — Turbopack работает «из коробки». Dev-сервер пишет в `.next/dev`, build — в `.next`. Метрики `First Load JS` убраны из build-вывода в Next 16.
+- `src/app/sitemap.ts` и `src/app/robots.ts` — metadata routes (App Router). В Next 15.1.6 default export должен быть **функцией**, возвращающей объект/массив (не самим объектом) — иначе build падает с `Default export is missing`. В Next 16 это ограничение снято, но функции оставлены как есть. `robots.ts` закрывает `/api` через `Disallow`.
 
 ## Рефакторинг и новая функциональность
 
