@@ -4,22 +4,22 @@ import FieldsGroup from "@/types/FieldsGroup";
 const getFormTemplate = (services: Service[]) => {
   const personalFields: FieldsGroup = {
     fields: [
-      { name: "Имя", label: "Имя", required: true, type: "text" },
+      { name: "name", label: "Имя", required: true, type: "text" },
       {
-        name: "Номер телефона",
+        name: "phone",
         label: "Номер телефона",
         required: true,
         type: "tel",
       },
-      { name: "Адрес", label: "Адрес", required: true, type: "text" },
+      { name: "address", label: "Адрес", required: true, type: "text" },
       {
-        name: "Комментарий к заявке",
+        name: "comment",
         label: "Комментарий к заявке",
         required: false,
         type: "text",
       },
       {
-        name: "Согласие на обработку персональных данных",
+        name: "policy",
         label: "Согласие на обработку персональных данных",
         required: true,
         type: "policy",
@@ -27,13 +27,13 @@ const getFormTemplate = (services: Service[]) => {
     ],
   };
 
-  const servicesFields: FieldsGroup[] = services.map((service) => {
+  const servicesFields: FieldsGroup[] = services.map((service, serviceIndex) => {
     return {
       title: service.title,
       fields: [
-        ...service.formFields.map(({ label, type, extraPrice }) => {
+        ...service.formFields.map(({ label, type, extraPrice }, fieldIndex) => {
           return {
-            name: service.title + " " + label,
+            name: `service_${serviceIndex}_field_${fieldIndex}`,
             label: label,
             required: false,
             type: type,
@@ -41,7 +41,7 @@ const getFormTemplate = (services: Service[]) => {
           };
         }),
         {
-          name: service.title + " Удаление запахов",
+          name: `service_${serviceIndex}_extra_deodor`,
           label: "Удаление запахов",
           required: false,
           type: "checkbox" as const,

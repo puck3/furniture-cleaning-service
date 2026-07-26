@@ -1,0 +1,24 @@
+.PhoneInput {
+  display: flex;
+  align-items: center;
+
+  .PhoneInputCountry {
+    display: none;
+  }
+
+  .PhoneInputInput {
+    @apply w-full border p-2 rounded-md border-gray-300;
+  }
+}
+
+.input-field .PhoneInputInput {
+  @apply border-red-500;
+}
+
+.input-field .PhoneInputInput:focus {
+  @apply border-gray-300;
+}
+
+.input-field .PhoneInputInput:focus {
+  @apply outline-none ring-2 ring-fuchsia-500;
+}

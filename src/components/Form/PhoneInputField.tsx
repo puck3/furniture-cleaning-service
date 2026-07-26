@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
-import PhoneInput from "react-phone-number-input/react-hook-form-input";
+import PhoneInput from "react-phone-number-input";
 
 import FormFieldProps from "@/types/FormFieldProps";
+
+import "@/styles/PhoneInputField.scss";
 
 const PhoneInputField: React.FC<FormFieldProps> = ({
   field,
@@ -14,13 +15,16 @@ const PhoneInputField: React.FC<FormFieldProps> = ({
     <label className="label">
       {label}
       <PhoneInput
-        {...field}
-        country="RU"
-        international={true}
-        withCountryCallingCode={true}
+        defaultCountry="RU"
+        countries={["RU"]}
+        addInternationalOption={false}
+        international
+        withCountryCallingCode
         className={className}
-        value={field.value}
-        onChange={(value: string | undefined) => field.onChange(value || "")}
+        value={field.value || undefined}
+        onChange={(value) => field.onChange(value || "")}
+        onBlur={field.onBlur}
+        name={field.name}
       />
     </label>
   );

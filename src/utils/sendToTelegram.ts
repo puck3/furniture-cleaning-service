@@ -5,7 +5,8 @@ import FieldsGroup from "@/types/FieldsGroup";
 
 const sendToTelegram = async (
   data: FieldValues,
-  formTemplate: FieldsGroup[]
+  formTemplate: FieldsGroup[],
+  honeypot: string
 ) => {
   const formData = formatFormData(data, formTemplate);
   console.log("Отправка данных в API:", JSON.stringify(formData, null, 2));
@@ -16,7 +17,7 @@ const sendToTelegram = async (
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ formData }),
+      body: JSON.stringify({ formData, website: honeypot }),
     });
 
     const result = await response.json();

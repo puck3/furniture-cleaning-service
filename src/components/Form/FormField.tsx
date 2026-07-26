@@ -16,7 +16,6 @@ const FormField: React.FC<FieldTemplate> = ({
 
   const getDefaultValue = () => {
     if (type === "checkbox") return false;
-    if (type === "tel") return "+7";
     return "";
   };
 
