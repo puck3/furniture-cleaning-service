@@ -14,7 +14,7 @@ const BodySchema = z.object({
     .array(
       z.object({
         title: z.string().max(100),
-        data: z.record(z.string()),
+        data: z.record(z.string(), z.string()),
       })
     )
     .max(20),

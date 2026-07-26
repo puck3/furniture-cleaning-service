@@ -13,8 +13,8 @@ FreshWave — одностраничный сайт (SPA в рамках App Rou
 - Менеджер пакетов — **npm** (есть `package-lock.json`). Другие не использовать.
 - Стили: **SCSS** (`sass`) + **Tailwindcss 3.4**. В `globals.scss` подключение через `@use "tailwindcss/{base,components,utilities}"` (SCSS-синтаксис), а не `@tailwind`-директивы — нужна связка `postcss-scss` (уже в devDeps). Tailwind-плагины и кастомные цвета (`background`, `foreground` через CSS-переменные) заданы в `tailwind.config.ts`. **Не обновляй `tailwindcss` через `@latest` без проверки** — v4 переехала на отдельный пакет `@tailwindcss/postcss` и ломает `postcss.config.mjs`; миграция на v4 — отдельная задача.
 - Состояние корзины: **zustand** с `persist` в `localStorage` (ключ `cart-storage`).
-- Форма: **react-hook-form** + **zod** (`@hookform/resolvers`), телефон через **react-phone-number-input**, модалка — **react-modal** (вызывается `Modal.setAppElement("#root")` — `id="root"` висит на `<body>` в `layout.tsx`, не удалять).
-- Слайдер галереи: **swiper**.
+- Форма: **react-hook-form** + **zod 4** (`@hookform/resolvers` 5), телефон через **react-phone-number-input**, модалка — **react-modal** (вызывается `Modal.setAppElement("#root")` — `id="root"` висит на `<body>` в `layout.tsx`, не удалять). В zod 4 `z.literal(true, { message: ... })` вместо старого `errorMap`; `z.record` требует key+value schemas.
+- Слайдер галереи: **swiper 14**.
 - Sitemap/robots: нативные `src/app/sitemap.ts` и `src/app/robots.ts` (App Router metadata routes). Без `next-sitemap` и `postbuild`.
 
 ## Команды
