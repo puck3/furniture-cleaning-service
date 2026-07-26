@@ -4,6 +4,7 @@ import FONT from "@/config/font";
 import METADATA from "@/config/metadata";
 import SCHEMA from "@/config/schema";
 import VIEWPORT from "@/config/viewport";
+import YandexMetrica from "@/components/YandexMetrica";
 
 import "@/styles/globals.scss";
 
@@ -22,6 +23,7 @@ export default function RootLayout({
         <script type="application/ld+json">{JSON.stringify(SCHEMA)}</script>
       </head>
       <body className={font.className} id="root">
+        <YandexMetrica />
         <Header />
         {children}
         <Footer />
