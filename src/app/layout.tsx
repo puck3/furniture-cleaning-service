@@ -4,6 +4,7 @@ import FONT from "@/config/font";
 import METADATA from "@/config/metadata";
 import SCHEMA from "@/config/schema";
 import VIEWPORT from "@/config/viewport";
+import CookieBanner from "@/components/CookieBanner";
 import YandexMetrica from "@/components/YandexMetrica";
 
 import "@/styles/globals.scss";
@@ -27,6 +28,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <CookieBanner />
       </body>
     </html>
   );

@@ -1,0 +1,20 @@
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  @apply bg-gray-900 text-white px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3;
+}
+
+.cookie-banner-text {
+  @apply text-sm text-center sm:text-left;
+}
+
+.cookie-banner-link {
+  @apply underline;
+}
+
+.cookie-banner-button {
+  @apply px-4 py-2 text-white rounded-md bg-fuchsia-600 hover:bg-fuchsia-800 transition whitespace-nowrap;
+}
